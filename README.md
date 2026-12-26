@@ -1,15 +1,21 @@
+<h1 align="center">Hi there! 👋</h1>
+
 <p align="center">
-  <img src="./assets/polaris.svg" width="350" alt="Polaris">
+  <img src="./assets/intro.svg" width="540" alt="I'm Ranyu Peng, an AI student.">
 </p>
-<h1 align="center">Ranyu Peng</h1>
-<p align="center"><strong>Artificial Intelligence</strong> &nbsp;·&nbsp; Research &amp; Engineering</p>
 
-I’m an undergraduate studying artificial intelligence. I’m interested in how models combine speech and text, and how learning new tasks changes which cues they rely on.
+<p align="center">
+  A transcript can tell you someone said “I'm fine.” Can their tone tell you what they meant?<br>
+  I study how AI models use speech and text together, and how that changes as they learn new tasks.
+</p>
 
-### Research interests
+<br>
 
-- **Continual learning** — How can a model learn new tasks while retaining what it learned earlier?
-- **Multimodal learning** — When does hearing a speaker help a model understand what a transcript leaves out?
+## About Me 🎓
+
+- 🎙️ I explore **multimodal learning** through spoken intent recognition, especially when audio and text give conflicting clues.
+- 🧠 I study **continual learning** and how models can retain earlier skills as they adapt to new data.
+- 🛠️ Outside research, I build small **computer vision** experiments that turn hand movements into controls.
 
 <!--
 ### Selected publications
