@@ -40,21 +40,21 @@ Authors · Venue, Year · [Code](repository-url)
 **I'm an Early Bird 🐤**
 
 ```text
-🌞 Morning             3 commits      ████░░░░░░░░░░░░░░░░░░░░░   15.00%
-🌆 Daytime            10 commits      █████████████░░░░░░░░░░░░   50.00%
-🌃 Evening             6 commits      ████████░░░░░░░░░░░░░░░░░   30.00%
-🌙 Night               1 commit       █░░░░░░░░░░░░░░░░░░░░░░░░    5.00%
+🌞 Morning             3 commits      ███░░░░░░░░░░░░░░░░░░░░░░   13.04%
+🌆 Daytime            10 commits      ███████████░░░░░░░░░░░░░░   43.48%
+🌃 Evening             8 commits      █████████░░░░░░░░░░░░░░░░   34.78%
+🌙 Night               2 commits      ██░░░░░░░░░░░░░░░░░░░░░░░    8.70%
 ```
 
 **📅 I'm Most Productive on Thursday**
 
 ```text
-Monday                 1 commit       █░░░░░░░░░░░░░░░░░░░░░░░░    5.00%
+Monday                 1 commit       █░░░░░░░░░░░░░░░░░░░░░░░░    4.35%
 Tuesday                0 commits      ░░░░░░░░░░░░░░░░░░░░░░░░░    0.00%
 Wednesday              0 commits      ░░░░░░░░░░░░░░░░░░░░░░░░░    0.00%
-Thursday              12 commits      ███████████████░░░░░░░░░░   60.00%
-Friday                 2 commits      ███░░░░░░░░░░░░░░░░░░░░░░   10.00%
-Saturday               5 commits      ██████░░░░░░░░░░░░░░░░░░░   25.00%
+Thursday              12 commits      █████████████░░░░░░░░░░░░   52.17%
+Friday                 2 commits      ██░░░░░░░░░░░░░░░░░░░░░░░    8.70%
+Saturday               8 commits      █████████░░░░░░░░░░░░░░░░   34.78%
 Sunday                 0 commits      ░░░░░░░░░░░░░░░░░░░░░░░░░    0.00%
 ```
 
