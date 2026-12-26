@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="62" viewBox="0 0 540 62" role="img" aria-labelledby="intro">
+  <title id="intro">I'm Ranyu Peng, an AI student.</title>
+  <style>
+    text { fill: #00998b; font: 25px 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
+    @media (prefers-color-scheme: dark) { text { fill: #47d7c1; } }
+    @media (prefers-reduced-motion: no-preference) {
+      #reveal { animation: type 2.1s steps(30,end) both; }
+      @keyframes type { from { width: 0px; } to { width: 450px; } }
+    }
+  </style>
+  <defs><clipPath id="line"><rect id="reveal" x="45" width="450" height="62"/></clipPath></defs>
+  <text x="45" y="40" textLength="450" lengthAdjust="spacingAndGlyphs" clip-path="url(#line)">I'm Ranyu Peng, an AI student.</text>
+</svg>
