@@ -1,4 +1,4 @@
-"""Generate a rolling calendar and local-time histogram from public project commits."""
+"""Refresh time-of-day and weekday summaries for public project commits."""
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -46,48 +46,6 @@ def public_commits(start, end):
         except HTTPError as error:
             if error.code != 409:  # Empty repository
                 raise
-
-
-def render(stamps, today):
-    first = today - 364 * DAY
-    dates = [s for s in stamps if first <= s.date() <= today]
-    days = Counter(s.date() for s in dates)
-    total = len(dates)
-    out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 205" width="840" height="205">',
-           f'<title>{total} public project commits over 365 days · UTC+8</title>',
-           '<style>text{font-family:system-ui,sans-serif;fill:#526780;font-size:14px}.lead{font-size:19px;font-weight:600;fill:#223e59}.sub{font-size:13px}.value{font-weight:600;font-variant-numeric:tabular-nums;fill:#304d6a}.paper{fill:#f7f9fc}.empty{fill:#e2e9f1}.line{stroke:#d5dfeb}@media(prefers-color-scheme:dark){text{fill:#afc0d2}.lead,.value{fill:#deebfa}.paper{fill:#101a26}.empty{fill:#223143}.line{stroke:#324357}}</style>',
-           '<rect class="paper" width="840" height="205" rx="16"/>']
-    def text(x, y, value, cls="sub", anchor="start"):
-        out.append(f'<text x="{x}" y="{y}" class="{cls}" text-anchor="{anchor}">{value}</text>')
-
-    text(24, 34, f"{total} commits · {len(days)} active days", "lead")
-    text(815, 34, f"{first:%d %b %Y} – {today:%d %b %Y}", "sub", "end")
-    monday = first - first.weekday() * DAY
-    last_label = -4
-    paths = [""] * 5
-    scale = [None, "#aac5de", "#7da9ce", "#487fac", "#245881"]
-    for n in range(365):
-        d = first + n * DAY
-        week = (d - monday).days // 7
-        x, y = 72 + week * 14, 68 + d.weekday() * 14
-        if d.day == 1 and week - last_label >= 3 and week <= 50:
-            text(x, 58, d.strftime("%b"))
-            last_label = week
-        k = sum(days[d] >= level for level in (1, 2, 4, 8))
-        paths[k] += f"M{x} {y}h11v11h-11Z"
-    for k, path in enumerate(paths):
-        if path:
-            fill = f'fill="{scale[k]}"' if k else 'class="empty"'
-            out.append(f'<path {fill} d="{path}"/>')
-    for i, name in enumerate(("Mon", "Wed", "Fri", "Sun")):
-        text(24, 79 + i * 28, name)
-    text(24, 188, "Public projects · default branches")
-    text(620, 188, "Less")
-    for i, color in enumerate(scale):
-        fill = f'fill="{color}"' if i else 'class="empty"'
-        out.append(f'<rect x="{660+i*20}" y="177" width="12" height="12" rx="2" {fill}/>')
-    text(767, 188, "More")
-    return "\n".join(out + ["</svg>", ""])
 
 
 START = "<!-- commit-rhythm:start -->"
@@ -138,4 +96,3 @@ if __name__ == "__main__":
     dates = [s for s in public_commits(start, now) if start <= s <= now]
     readme = Path("README.md")
     readme.write_text(update_readme(readme.read_text(encoding="utf-8"), dates), encoding="utf-8")
-    Path("assets/activity.svg").write_text(render(dates, now.date()), encoding="utf-8")
