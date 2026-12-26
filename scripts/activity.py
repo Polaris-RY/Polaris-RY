@@ -52,16 +52,11 @@ def render(stamps, today):
     first = today - 364 * DAY
     dates = [s for s in stamps if first <= s.date() <= today]
     days = Counter(s.date() for s in dates)
-    counts = Counter(s.hour // 6 for s in dates)
     total = len(dates)
-    day_count = counts[1] + counts[2]
-    night_count = total - day_count
-    label = ("Daytime" if day_count > night_count else "Night owl" if night_count > day_count
-             else "Even split" if total else "No commits yet")
-    out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 365" width="840" height="365">',
-           f'<title>{total} public project commits over 365 days · {label} · UTC+8</title>',
+    out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 205" width="840" height="205">',
+           f'<title>{total} public project commits over 365 days · UTC+8</title>',
            '<style>text{font-family:system-ui,sans-serif;fill:#526780;font-size:14px}.lead{font-size:19px;font-weight:600;fill:#223e59}.sub{font-size:13px}.value{font-weight:600;font-variant-numeric:tabular-nums;fill:#304d6a}.paper{fill:#f7f9fc}.empty{fill:#e2e9f1}.line{stroke:#d5dfeb}@media(prefers-color-scheme:dark){text{fill:#afc0d2}.lead,.value{fill:#deebfa}.paper{fill:#101a26}.empty{fill:#223143}.line{stroke:#324357}}</style>',
-           '<rect class="paper" width="840" height="365" rx="16"/>']
+           '<rect class="paper" width="840" height="205" rx="16"/>']
     def text(x, y, value, cls="sub", anchor="start"):
         out.append(f'<text x="{x}" y="{y}" class="{cls}" text-anchor="{anchor}">{value}</text>')
 
@@ -92,25 +87,55 @@ def render(stamps, today):
         fill = f'fill="{color}"' if i else 'class="empty"'
         out.append(f'<rect x="{660+i*20}" y="177" width="12" height="12" rx="2" {fill}/>')
     text(767, 188, "More")
-    out.append('<path d="M24 205H816" class="line"/>')
-    text(24, 235, label, "lead")
-    text(815, 235, f"06–18 h  ·  {day_count} daytime     /     18–06 h  ·  {night_count} nighttime    (UTC+8)", "sub", "end")
-    for i, (key, name, hour) in enumerate(((1, "Morning", "06–12"), (2, "Afternoon", "12–18"),
-                                            (3, "Evening", "18–24"), (0, "Late night", "00–06"))):
-        y = 263 + i * 26
-        text(24, y, name, "value")
-        text(137, y, hour)
-        pct = counts[key] / max(1, total)
-        out.append(f'<rect x="217" y="{y-10}" width="465" height="10" rx="5" class="empty"/>')
-        if pct:
-            color = "#558ab4" if key in (1, 2) else "#817cba"
-            out.append(f'<rect x="217" y="{y-10}" width="{465*pct:.2f}" height="10" rx="5" fill="{color}"/>')
-        text(726, y, counts[key], "value", "end")
-        text(814, y, f"{pct:.1%}", "value", "end")
     return "\n".join(out + ["</svg>", ""])
+
+
+START = "<!-- commit-rhythm:start -->"
+END = "<!-- commit-rhythm:end -->"
+
+
+def rhythm(dates):
+    counts = Counter(s.hour // 6 for s in dates)
+    weekdays = Counter(s.weekday() for s in dates)
+    total = len(dates)
+    daytime = counts[1] + counts[2]
+    heading = ("I'm a Night Owl 🦉" if daytime * 2 < total else
+               "I'm an Early Bird 🐤" if daytime * 2 > total else
+               "Day and night are tied 🌓" if total else "No commits yet")
+    names = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+    peaks = [name for i, name in enumerate(names) if weekdays[i] == max(weekdays.values(), default=0)]
+    peak = ("I'm Most Productive on " + " and ".join(peaks) if total and len(peaks) <= 2
+            else "Commits by weekday")
+
+    def row(name, n, icon=""):
+        fraction = n / max(total, 1)
+        filled = int(25 * fraction + 0.5)
+        bar = "█" * filled + "░" * (25 - filled)
+        label = (icon + " " if icon else "") + name.ljust(17 if icon else 20)
+        unit = "commit" if n == 1 else "commits"
+        return f"{label}{n:>4} {unit:<7}      {bar}   {fraction:6.2%}"
+
+    slots = ((1, "Morning", "🌞"), (2, "Daytime", "🌆"),
+             (3, "Evening", "🌃"), (0, "Night", "🌙"))
+    lines = [START, "", f"**{heading}**", "", "```text"]
+    lines.extend(row(name, counts[k], icon) for k, name, icon in slots)
+    lines.extend(["```", "", f"**📅 {peak}**", "", "```text"])
+    lines.extend(row(name, weekdays[i]) for i, name in enumerate(names))
+    return "\n".join(lines + ["```", "", END])
+
+
+def update_readme(source, dates):
+    if source.count(START) != 1 or source.count(END) != 1:
+        raise ValueError("Expected one marked stats section")
+    before, tail = source.split(START)
+    _, after = tail.split(END)
+    return before + rhythm(dates) + after
 
 
 if __name__ == "__main__":
     now = datetime.now(TZ)
     start = (now - DAY * 364).replace(hour=0, minute=0, second=0, microsecond=0)
-    Path("assets/activity.svg").write_text(render(public_commits(start, now), now.date()), encoding="utf-8")
+    dates = [s for s in public_commits(start, now) if start <= s <= now]
+    readme = Path("README.md")
+    readme.write_text(update_readme(readme.read_text(encoding="utf-8"), dates), encoding="utf-8")
+    Path("assets/activity.svg").write_text(render(dates, now.date()), encoding="utf-8")
