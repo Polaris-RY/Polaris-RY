@@ -25,16 +25,20 @@ I’m an undergraduate studying artificial intelligence. I’m interested in how
 
 <table>
 <tr>
-<td width="50%" valign="top">
+<td width="50%" align="center" valign="middle">
 <a href="https://github.com/Polaris-RY/PARALLAX"><img src="https://raw.githubusercontent.com/Polaris-RY/PARALLAX/main/assets/parallax-preview.webp" width="100%" alt="Three gesture-controlled filters across a single portrait"></a>
-<br><br>
+</td>
+<td width="50%" align="center" valign="middle">
+<a href="https://github.com/Polaris-RY/Sunbay"><img src="https://raw.githubusercontent.com/Polaris-RY/Sunbay/main/docs/sunbay.jpg" width="100%" alt="A winged car over Sunbay’s coastal village"></a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 <strong><a href="https://github.com/Polaris-RY/PARALLAX">PARALLAX</a></strong>
 <br>
 Move your hands to split a live image into three visual styles. Pinch to freeze a layer and compose a portrait across time.
 </td>
 <td width="50%" valign="top">
-<a href="https://github.com/Polaris-RY/Sunbay"><img src="https://raw.githubusercontent.com/Polaris-RY/Sunbay/main/docs/sunbay.jpg" width="100%" alt="A winged car over Sunbay’s coastal village"></a>
-<br><br>
 <strong><a href="https://github.com/Polaris-RY/Sunbay">Sunbay</a></strong>
 <br>
 Explore four islands in a browser-based 3D game. Fly over a coastal town, take on small errands and collect travel stamps.
