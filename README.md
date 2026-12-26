@@ -29,8 +29,6 @@ Authors · Venue, Year · [Code](repository-url)
 
 ### Coding activity
 
-<img src="./assets/activity.svg" width="100%" alt="Public project commit heatmap over the past 365 days in UTC+8">
-
 <!-- commit-rhythm:start -->
 
 **I'm an Early Bird 🐤**
