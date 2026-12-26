@@ -30,10 +30,10 @@ jobs:
         run: python3 scripts/activity.py
       - name: Publish changed chart
         run: |
-          if git diff --quiet -- assets/activity.svg; then exit 0; fi
+          if git diff --quiet -- assets/activity.svg README.md; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- assets/activity.svg
-          git commit -m "Refresh public activity chart"
+          git add -- assets/activity.svg README.md
+          git commit -m "Refresh public activity calendar and commit breakdowns"
           git pull --rebase origin main
           git push origin HEAD:main
