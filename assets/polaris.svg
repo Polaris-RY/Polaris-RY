@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 60" width="480" height="60" fill="none">
   <title>Polaris</title>
   <defs>
-    <linearGradient id="rule"><stop stop-color="#7493b8" stop-opacity="0"/><stop offset=".5" stop-color="#7493b8"/><stop offset="1" stop-color="#7493b8" stop-opacity="0"/></linearGradient>
+    <linearGradient id="rule" gradientUnits="userSpaceOnUse" x1="0" x2="480"><stop stop-color="#7493b8" stop-opacity="0"/><stop offset=".5" stop-color="#7493b8"/><stop offset="1" stop-color="#7493b8" stop-opacity="0"/></linearGradient>
   </defs>
   <path d="M0 30H199M281 30H480" stroke="url(#rule)" stroke-width="1.2"/>
   <g stroke="#7798bc"><circle cx="240" cy="30" r="16" opacity=".5"/><path d="M228 18L252 42M228 42L252 18" opacity=".65"/></g>
