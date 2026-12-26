@@ -50,6 +50,31 @@ Explore four islands in a browser-based 3D game. Fly over a coastal town, take o
 
 ### Coding activity
 
-<img src="./assets/activity.svg" width="100%" alt="Public project commit heatmap and morning, afternoon, evening and late-night activity over the past 365 days in UTC+8">
+<img src="./assets/activity.svg" width="100%" alt="Public project commit heatmap over the past 365 days in UTC+8">
 
-<sub>My commits on the default branches of my public project repositories · Excludes this profile repository · <a href="https://github.com/Polaris-RY/Polaris-RY/actions/workflows/activity.yml">Daily refresh</a></sub>
+<!-- commit-rhythm:start -->
+
+**I'm an Early Bird 🐤**
+
+```text
+🌞 Morning             3 commits      ████░░░░░░░░░░░░░░░░░░░░░   15.00%
+🌆 Daytime            10 commits      █████████████░░░░░░░░░░░░   50.00%
+🌃 Evening             6 commits      ████████░░░░░░░░░░░░░░░░░   30.00%
+🌙 Night               1 commit       █░░░░░░░░░░░░░░░░░░░░░░░░    5.00%
+```
+
+**📅 I'm Most Productive on Thursday**
+
+```text
+Monday                 1 commit       █░░░░░░░░░░░░░░░░░░░░░░░░    5.00%
+Tuesday                0 commits      ░░░░░░░░░░░░░░░░░░░░░░░░░    0.00%
+Wednesday              0 commits      ░░░░░░░░░░░░░░░░░░░░░░░░░    0.00%
+Thursday              12 commits      ███████████████░░░░░░░░░░   60.00%
+Friday                 2 commits      ███░░░░░░░░░░░░░░░░░░░░░░   10.00%
+Saturday               5 commits      ██████░░░░░░░░░░░░░░░░░░░   25.00%
+Sunday                 0 commits      ░░░░░░░░░░░░░░░░░░░░░░░░░    0.00%
+```
+
+<!-- commit-rhythm:end -->
+
+<sub>UTC+8 · Last 365 days · My commits on the default branches of my public project repositories · Excludes this profile repository · <a href="https://github.com/Polaris-RY/Polaris-RY/actions/workflows/activity.yml">Daily refresh</a></sub>
